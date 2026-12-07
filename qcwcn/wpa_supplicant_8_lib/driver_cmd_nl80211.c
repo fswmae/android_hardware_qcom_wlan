@@ -71,6 +71,9 @@
 #endif
 #include "driver_cmd_nl80211_extn.h"
 #include "driver_cmd_nl80211_common.h"
+
+struct wpa_driver_nl80211_data *drv;
+struct i802_bss *bss;
 #include "driver_cmd_nl80211_mlo.h"
 #include <inttypes.h>
 
