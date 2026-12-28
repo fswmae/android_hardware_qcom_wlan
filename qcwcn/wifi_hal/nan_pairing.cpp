@@ -847,8 +847,7 @@ nan_pairing_add_peer_to_list(struct wpa_secure_nan *secure_nan, u8 *mac)
            entry->pairing_instance_id = secure_nan->pairing_id++;
            pasn_register_callbacks(entry->pasn, secure_nan->cb_ctx,
                                    nan_send_tx_mgmt,
-                                   nan_pairing_validate_custom_pmkid,
-                                   NULL, NULL);
+                                   nan_pairing_validate_custom_pmkid);
            return entry;
        }
     }
@@ -871,7 +870,7 @@ nan_pairing_add_peer_to_list(struct wpa_secure_nan *secure_nan, u8 *mac)
     }
 
     pasn_register_callbacks(mentry->pasn, secure_nan->cb_ctx, nan_send_tx_mgmt,
-                            nan_pairing_validate_custom_pmkid, NULL, NULL);
+                            nan_pairing_validate_custom_pmkid);
     wpa_pasn_reset(mentry->pasn);
     add_to_list(&mentry->list, &secure_nan->peers);
     return mentry;
